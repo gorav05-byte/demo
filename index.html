@@ -1,0 +1,188 @@
+<!-- HTML5 DOCTYPE - Browser ko batata hai modern HTML5 use kar rahe -->
+<!DOCTYPE html>
+
+<!-- HTML ROOT ELEMENT - Language set karta hai -->
+<html lang="en"> 
+
+<!-- HEAD SECTION - Metadata + External resources -->
+<head>
+    <!-- CHARACTER ENCODING - Special characters sahi dikhane ke liye -->
+    <meta charset="UTF-8">
+    
+    <!-- RESPONSIVE VIEWPORT - Mobile pe zoom + scale ke liye -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- PAGE TITLE - Browser tab mein dikhta hai -->
+    <title>Complete CSS Master - All Topics Covered</title>
+    
+    <!-- EXTERNAL CSS LINK - Separate CSS file connect karta hai -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GOOGLE FONTS - Custom fonts download karta hai -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<!-- BODY - Visible content yahan aata hai -->
+<body>
+    
+    <!-- HEADER - Top navigation bar -->
+    <header class="header">
+        <!-- NAVBAR CONTAINER - Flexbox layout ke liye -->
+        <nav class="navbar container">
+            <!-- LOGO - Brand name left side -->
+            <div class="logo">
+                <h2>🎨 CSS Master</h2> <!-- H2 heading smaller logo ke liye -->
+            </div>
+            
+            <!-- NAVIGATION MENU - Links list -->
+            <ul class="nav-menu"> <!-- UL unordered list -->
+                <li><a href="#basics">Basics</a></li> <!-- LI list item, A anchor link -->
+                <li><a href="#selectors">Selectors</a></li>
+                <li><a href="#layout">Layout</a></li>
+                <li><a href="#advanced">Advanced</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        
+        <!-- SECTION 1: CSS BASICS -->
+        <section id="basics" class="section">
+            <div class="container">
+                <!-- MAIN HEADING -->
+                <h1 class="main-title">CSS Fundamentals 🔥</h1>
+                
+                <!-- COLORS DEMO -->
+                <div class="demo-box">
+                    <h3>1. Colors (4 Types)</h3>
+                    <!-- FLEX CONTAINER FOR COLORS -->
+                    <div class="color-demo">
+                        <div class="color-box named">Named: red</div> <!-- Named color -->
+                        <div class="color-box hex">#3498db</div> <!-- HEX color -->
+                        <div class="color-box rgb">RGB(46,204,113)</div> <!-- RGB values -->
+                        <div class="color-box hsl">HSL(200,100%,50%)</div> <!-- HSL values -->
+                    </div>
+                </div>
+
+                <!-- BOX MODEL DEMO -->
+                <div class="demo-box">
+                    <h3>2. Box Model (Margin/Padding/Border)</h3>
+                    <!-- VISUAL BOX MODEL EXAMPLE -->
+                    <div class="box-model-demo">
+                        <div class="content-box">Content Area</div> <!-- Inner content -->
+                    </div>
+                </div>
+
+                <!-- DISPLAY TYPES -->
+                <div class="demo-box">
+                    <h3>3. Display Types</h3>
+                    <!-- INLINE ELEMENTS SAME LINE PE -->
+                    <span class="inline-tag">Inline Span</span>
+                    <span class="inline-tag">Inline Span 2</span>
+                    <!-- BLOCK ELEMENTS NEW LINE PE -->
+                    <div class="block-tag">Block Div</div>
+                    <div class="block-tag">Block Div 2</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SELECTORS & SPECIFICITY -->
+        <section id="selectors" class="section alternate-bg">
+            <div class="container">
+                <h2>CSS Selectors & Specificity 🎯</h2>
+                
+                <!-- SPECIFICITY DEMO -->
+                <div class="demo-box">
+                    <h3>Specificity Priority (Test Inline vs ID vs Class)</h3>
+                    <!-- INLINE STYLE - 1000 points (MAXIMUM) -->
+                    <p style="color: red;" class="text-class" id="text-id">INLINE RED WINS (1000)</p>
+                    <!-- ID SELECTOR - 100 points -->
+                    <p id="id-demo" class="text-class">ID BLUE (100 points)</p>
+                    <!-- CLASS SELECTOR - 10 points -->
+                    <p class="text-class">Class GREEN (10 points)</p>
+                    <!-- ELEMENT SELECTOR - 1 point -->
+                    <p>Element GRAY (1 point)</p>
+                </div>
+
+                <!-- PSEUDO CLASSES -->
+                <div class="demo-box">
+                    <h3>Pseudo Classes (:hover, :focus)</h3>
+                    <button class="pseudo-btn">Hover Me (:hover)</button>
+                    <input class="pseudo-input" placeholder="Click me (:focus)">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LAYOUT SYSTEMS -->
+        <section id="layout" class="section">
+            <div class="container">
+                <h2>Layout: Flexbox + Grid 🎨</h2>
+                
+                <!-- FLEXBOX -->
+                <div class="demo-box">
+                    <h3>Flexbox (1D Layout)</h3>
+                    <div class="flex-demo">
+                        <div class="flex-item">Flex Item 1</div>
+                        <div class="flex-item">Flex Item 2</div>
+                        <div class="flex-item">Flex Item 3</div>
+                    </div>
+                </div>
+
+                <!-- CSS GRID -->
+                <div class="demo-box">
+                    <h3>CSS Grid (2D Layout)</h3>
+                    <div class="grid-demo">
+                        <div class="grid-item">1</div>
+                        <div class="grid-item">2</div>
+                        <div class="grid-item">3</div>
+                        <div class="grid-item">4</div>
+                        <div class="grid-item">5</div>
+                        <div class="grid-item">6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ADVANCED -->
+        <section id="advanced" class="section alternate-bg">
+            <div class="container">
+                <h2>Advanced CSS ✨</h2>
+                
+                <!-- POSITIONING -->
+                <div class="demo-box">
+                    <h3>Positioning (Static/Relative/Absolute/Fixed/Sticky)</h3>
+                    <div class="positioning-demo">
+                        <div class="pos-static">Static (Default)</div>
+                        <div class="pos-relative">Relative</div>
+                        <div class="pos-absolute">Absolute</div>
+                    </div>
+                </div>
+
+                <!-- ANIMATIONS -->
+                <div class="demo-box">
+                    <h3>Animations & Transforms</h3>
+                    <button class="anim-btn">Animate Me</button>
+                    <div class="bounce-demo"></div>
+                </div>
+
+                <!-- CSS VARIABLES -->
+                <div class="demo-box">
+                    <h3>CSS Variables (Custom Properties)</h3>
+                    <div class="css-vars-demo">
+                        <p>Theme changes with CSS vars!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <!-- COPYRIGHT + ATTRIBUTION -->
+            <p>&copy; 2026 CSS Master. All CSS Topics Covered! 🎉</p>
+        </div>
+    </footer>
+</body>
+</html>

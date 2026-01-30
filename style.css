@@ -1,0 +1,396 @@
+/* ========================================
+              CSS RESET (Sabse Pehle)
+============================================ */
+/* * = UNIVERSAL SELECTOR - Sab elements target karta hai */
+* {
+    margin: 0;        /* Margin - Outside space remove */
+    padding: 0;       /* Padding - Inside space remove */
+    box-sizing: border-box; /* Box-sizing - Width include padding+border */
+}
+
+/* ========================================
+           ROOT VARIABLES (CSS Custom Properties)
+============================================ */
+/* :root = Pseudo-class - Root element pe CSS variables define */
+:root {
+    --primary-color: #e74c3c;    /* Primary brand color */
+    --secondary-color: #3498db;  /* Secondary color */
+    --text-dark: #2c3e50;        /* Dark text */
+    --bg-light: #f8f9fa;         /* Light background */
+    --shadow: 0 5px 15px rgba(0,0,0,0.1); /* Default shadow */
+    --transition: all 0.3s ease; /* Default animation timing */
+}
+
+/* ========================================
+                BASE STYLES
+============================================ */
+/* html = ROOT ELEMENT */
+html {
+    font-size: 16px;          /* Base font size - 1rem = 16px */
+    scroll-behavior: smooth;  /* Smooth scrolling between sections */
+}
+
+/* body = MAIN CONTENT AREA */
+body {
+    font-family: 'Poppins', sans-serif; /* Font stack - Google font fallback */
+    line-height: 1.6;         /* Line height - Text readability */
+    color: var(--text-dark);  /* CSS variable use */
+}
+
+/* container = REUSABLE CENTERED CONTAINER */
+.container {
+    max-width: 1200px;        /* Maximum width constraint */
+    margin: 0 auto;           /* Center horizontally - top/bottom 0, left/right auto */
+    padding: 0 20px;          /* Left/right padding responsive ke liye */
+}
+
+/* ========================================
+             HEADER (Fixed Navigation)
+============================================ */
+/* header = TOP BAR */
+.header {
+    background: #fff;         /* White background */
+    box-shadow: var(--shadow); /* CSS variable shadow */
+    position: fixed;          /* Fixed positioning - Scroll ke time top pe rahega */
+    top: 0;                   /* Top edge of viewport */
+    width: 100%;              /* Full width */
+    z-index: 1000;            /* Highest layer - Sabke upar rahega */
+}
+
+/* navbar = FLEXBOX NAVIGATION */
+.navbar {
+    display: flex;            /* Flexbox container */
+    justify-content: space-between; /* Logo left, menu right */
+    align-items: center;      /* Vertical centering */
+    padding: 1rem 0;          /* Top/bottom padding */
+}
+
+/* logo = BRAND NAME */
+.logo h2 {
+    color: var(--primary-color); /* CSS variable */
+    font-weight: 700;         /* Bold font weight */
+}
+
+/* nav-menu = HORIZONTAL MENU */
+.nav-menu {
+    display: flex;            /* Flexbox list */
+    list-style: none;         /* Remove bullet points */
+    gap: 2rem;                /* Space between menu items */
+}
+
+.nav-menu a {
+    text-decoration: none;    /* Remove underline */
+    color: inherit;           /* Parent ka color inherit */
+    font-weight: 500;         /* Medium font weight */
+    transition: var(--transition); /* Smooth hover effect */
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color); /* Hover color change */
+}
+
+/* ========================================
+           SECTION STYLING
+============================================ */
+/* section = MAIN CONTENT BLOCKS */
+.section {
+    padding: 100px 0;         /* Top/bottom padding (header height + space) */
+    min-height: 100vh;        /* Full viewport height */
+}
+
+/* alternate-bg = ALTERNATING BACKGROUND */
+.alternate-bg {
+    background: var(--bg-light); /* Light background alternate sections */
+}
+
+/* main-title = HERO HEADING */
+.main-title {
+    font-size: clamp(2rem, 5vw, 4rem); /* Responsive font size */
+    text-align: center;       /* Center text */
+    margin-bottom: 3rem;      /* Bottom spacing */
+    color: var(--text-dark);
+}
+
+/* ========================================
+           CSS BASICS DEMOS
+============================================ */
+/* demo-box = EXAMPLE CONTAINER */
+.demo-box {
+    background: white;
+    margin: 2rem 0;           /* Top/bottom spacing */
+    padding: 2rem;
+    border-radius: 12px;      /* Rounded corners */
+    box-shadow: var(--shadow);
+}
+
+/* color-demo = FLEX CONTAINER FOR COLORS */
+.color-demo {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;          /* Responsive wrapping */
+}
+
+/* color-box = INDIVIDUAL COLOR SWATCH */
+.color-box {
+    width: 120px;
+    height: 80px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* 4 COLOR TYPES */
+.named { background: red; }
+.hex { background: #3498db; }
+.rgb { background: rgb(46, 204, 113); }
+.hsl { background: hsl(200, 100%, 50%); }
+
+/* box-model-demo = VISUAL BOX MODEL */
+.box-model-demo {
+    position: relative;       /* Relative positioning container */
+    width: 300px;
+    height: 150px;
+    margin: 2rem auto;        /* Center + spacing */
+}
+
+.content-box {
+    position: absolute;       /* Absolute positioning inside relative */
+    top: 20px; left: 20px; right: 20px; bottom: 20px; /* Content area */
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ========================================
+        SPECIFICITY & PSEUDO DEMO
+============================================ */
+/* SPECIFICITY TEST - Ye sab cross-out honge inline ke against */
+#id-demo { color: blue !important; }      /* ID selector - 100 points */
+.text-class { color: green; }             /* Class selector - 10 points */
+p { color: gray; }                        /* Element selector - 1 point */
+
+/* PSEUDO CLASSES */
+.pseudo-btn {
+    padding: 12px 24px;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pseudo-btn:hover {                       /* :HOVER PSEUDO-CLASS */
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+.pseudo-input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.pseudo-input:focus {                     /* :FOCUS PSEUDO-CLASS */
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* ========================================
+             FLEXBOX LAYOUT
+============================================ */
+.flex-demo {
+    display: flex;                        /* FLEXBOX CONTAINER */
+    justify-content: space-between;       /* Even spacing */
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--bg-light);
+    border-radius: 12px;
+    flex-wrap: wrap;                      /* Responsive wrapping */
+}
+
+.flex-item {
+    flex: 1;                              /* Equal width */
+    min-width: 150px;
+    height: 80px;
+    background: linear-gradient(45deg, var(--primary-color), #c0392b);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* ========================================
+               CSS GRID
+============================================ */
+.grid-demo {
+    display: grid;                        /* GRID CONTAINER */
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    grid-template-rows: repeat(2, 100px);  /* 2 equal rows */
+    gap: 1rem;                            /* Grid gaps */
+    padding: 2rem;
+    background: var(--bg-light);
+    border-radius: 12px;
+}
+
+.grid-item {
+    background: linear-gradient(45deg, var(--secondary-color), #2980b9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* ========================================
+           POSITIONING DEMO
+============================================ */
+.positioning-demo {
+    position: relative;                   /* RELATIVE PARENT */
+    height: 200px;
+    background: #ecf0f1;
+    border-radius: 12px;
+    margin: 1rem 0;
+    overflow: hidden;                     /* Hide overflow */
+}
+
+.pos-static {
+    position: static;                     /* DEFAULT POSITION */
+    background: #e74c3c;
+}
+
+.pos-relative {
+    position: relative;                   /* RELATIVE - Offset from normal */
+    top: 10px;
+    left: 10px;
+    background: #f39c12;
+}
+
+.pos-absolute {
+    position: absolute;                   /* ABSOLUTE - Relative parent se */
+    top: 50px;
+    right: 20px;
+    background: #27ae60;
+}
+
+/* ========================================
+           ANIMATIONS & TRANSFORMS
+============================================ */
+.anim-btn {
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #9b59b6, #8e44ad);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.anim-btn:hover {
+    transform: translateY(-5px) rotate(5deg); /* Multiple transforms */
+    box-shadow: 0 15px 30px rgba(155, 89, 182, 0.4);
+}
+
+.bounce-demo {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #f1c40f, #f39c12);
+    border-radius: 50%;                  /* Perfect circle */
+    margin: 2rem auto;
+    animation: bounce 2s infinite ease-in-out; /* Animation properties */
+}
+
+@keyframes bounce {                    /* @KEYFRAMES - Animation steps */
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-30px); }
+    60% { transform: translateY(-15px); }
+}
+
+/* ========================================
+            RESPONSIVE DESIGN
+============================================ */
+@media (max-width: 768px) {           /* TABLET & BELOW */
+    .navbar {
+        flex-direction: column;         /* Stack vertically */
+        gap: 1rem;
+    }
+    
+    .grid-demo {
+        grid-template-columns: 1fr 1fr; /* 2 columns */
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {           /* MOBILE */
+    html {
+        font-size: 14px;              /* Smaller base font */
+    }
+    
+    .grid-demo {
+        grid-template-columns: 1fr;   /* Single column */
+    }
+    
+    .color-demo {
+        flex-direction: column;       /* Stack colors */
+    }
+}
+
+/* ========================================
+               FOOTER
+============================================ */
+.footer {
+    background: linear-gradient(135deg, var(--text-dark), #34495e);
+    color: white;
+    text-align: center;
+    padding: 3rem 0;
+    margin-top: 5rem;
+}
+
+/* CUSTOM SCROLLBAR (Webkit browsers) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+/* INLINE/BLOCK DISPLAY DEMO */
+.inline-tag {
+    display: inline;          /* INLINE DISPLAY - Same line */
+    background: #e67e22;
+    color: white;
+    padding: 5px 10px;
+    margin: 5px;
+}
+
+.block-tag {
+    display: block;           /* BLOCK DISPLAY - New line */
+    background: #1abc9c;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;           /* Only top/bottom margin */
+}
